@@ -64,6 +64,7 @@ body.quick .exp,body.quick .out{display:none}
 #toast.show{opacity:1;transform:translateX(-50%)}
 .dash{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px;margin-bottom:6px}.tile{display:block;text-decoration:none;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:12px}.tile:active{background:var(--flash)}.tile b{color:var(--accent);font:700 .72rem system-ui,sans-serif;text-transform:uppercase;letter-spacing:.04em}.tile strong{display:block;margin:4px 0;font-size:.95rem;line-height:1.3}.tile p{margin:0;font-size:.8rem;color:var(--muted);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}.qq b{color:var(--accent)}.you{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:12px;margin-top:16px}.you h2{font-size:1rem}.you .g{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px}.you label{display:block;font:600 .76rem system-ui,sans-serif;color:var(--muted);margin:6px 0 2px}.you input{width:100%;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font:inherit;font-size:.9rem}.you p{margin:8px 0 0;font-size:.78rem;color:var(--muted)}
 .tags{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 12px}.tags span{font:.76rem/1.3 system-ui,sans-serif;padding:3px 10px;border-radius:999px;background:var(--out);color:var(--muted);border:1px solid var(--line)}.tags b{color:var(--accent)}.qq{margin:6px 0 0;font-size:.92rem}.qcard{margin-top:22px;padding-top:6px;border-top:2px solid var(--line)}.qcard h3{font:700 1rem/1.3 Georgia,serif;margin:12px 0 0}.cblock{background:var(--surface);border:1px solid var(--line);border-radius:10px;margin-top:10px;overflow:hidden}.chead{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 12px;border-bottom:1px solid var(--line);font:600 .82rem system-ui,sans-serif}.chead i{font-style:normal;font-weight:400;color:var(--muted);margin-left:8px}.cblock pre{margin:0;padding:10px 12px;overflow-x:auto;font:.82rem/1.45 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;cursor:pointer}.sub2{margin:14px 0 0;font:700 .8rem system-ui,sans-serif;color:var(--note);text-transform:uppercase;letter-spacing:.04em}
+.aim{margin:8px 0 12px;font-size:.92rem}.aim b{color:var(--accent)}.aim ol{margin:4px 0 0;padding-left:22px}.aim li{margin:2px 0}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
@@ -204,6 +205,111 @@ var EXPS = [
   "git rebase origin/main | Lifts B\u2019s commit off, brings in A\u2019s commit, then replays B\u2019s commit on top. History becomes one straight line. | Successfully rebased and updated refs/heads/main.",
   "git push origin main | Now the push is accepted because B\u2019s history contains A\u2019s. | 358c579..d59fbbd main -> main",
   "git log --oneline | Shows the final order: Initial, Addition (A), Subtraction (B). | Three or four commits in a straight line"
+ ]},
+ {id:"e6", title:"Experiment 6", sub:"Merge feature-branch into master with a custom message", items:[
+  `# Part 1: Check where you are`,
+  `cd "C:/Alvas/PM with Git/StudentManagement" | Opens your project folder. The quotes are needed because the path has spaces. | Prompt shows /c/Alvas/PM with Git/StudentManagement (master)`,
+  `ls | Lists the files in the folder. | Addition.py Calculator.py README.md Student.java Subtraction.py`,
+  `git branch | Lists all branches. The * marks the one you are on. | * master and source-branch`,
+  `# Part 2: Create feature-branch and add a file`,
+  `git branch feature-branch | Creates a new branch from the current commit. | No output.`,
+  `git switch feature-branch | Moves you onto feature-branch. | Switched to branch 'feature-branch'`,
+  `touch Marks.java | Creates an empty file called Marks.java. It exists only on feature-branch until you merge. | No output.`,
+  `git add Marks.java | Stages the file for the next commit. | No output.`,
+  `git commit -m "Added Marks.java in feature branch" | Saves the file as a commit on feature-branch. | [feature-branch d7f1b85] Added Marks.java in feature branch, 1 file changed`,
+  `# Part 3: Merge into master with a custom message`,
+  `git switch master | Returns to master. Marks.java disappears from the folder because it lives only on feature-branch. | Switched to branch 'master'`,
+  `git merge --no-ff feature-branch -m "Merged feature-branch into master" | Merges feature-branch into master. --no-ff always creates a merge commit, and -m gives that commit your custom message. | Merge made by the 'ort' strategy. Marks.java | 10 ++++++++++ and 1 file changed, 10 insertions(+). The numbers depend on what is inside Marks.java.`,
+  `# Part 4: Verify`,
+  `git log --oneline | Shows the history. The top commit is the merge commit with your custom message. | a4c91f2 Merged feature-branch into master, d7f1b85 Added Marks.java in feature branch, 8f2c101 Initial commit`,
+  `ls | Confirms Marks.java is now on master. | Addition.py Calculator.py Marks.java README.md Student.java Subtraction.py`
+ ]},
+ {id:"e7", title:"Experiment 7", sub:"Git tags and releases", items:[
+  `# Part 1: Check the repository`,
+  `cd "C:/Alvas/PM with Git/StudentManagement" | Opens your project folder. | Prompt shows (master)`,
+  `git status | Confirms everything is committed before you tag. | On branch master, nothing to commit, working tree clean`,
+  `git log --oneline | Shows the commits so you can see which one to tag. The top one is the latest. | 49950cb (HEAD -> master) Added Subtraction Program, f74935e Added Addition Program, d9dcc77 Second commit with Calculator and readme files, c173621 Initial commit with Student.java`,
+  `# Part 2: Create a lightweight tag on the latest commit`,
+  `git tag v1.0 | Creates a lightweight tag named v1.0. It is a simple pointer to the current (latest) commit. | No output.`,
+  `git tag | Lists all tags to verify. | v1.0`,
+  `git show v1.0 | Shows the commit that the tag points to. | commit 49950cbf63a9f976578c0be7b7bfb7995ac1198d, Author: Pushpalatha <pushpalatha@aiet.org.in>, Date: Tue Nov 17 05:51:05 2026 +0530, Added Subtraction Program`,
+  `# Part 3: Tag a specific older commit`,
+  `git tag v2.0 f74935e | Creates tag v2.0 on the commit with ID f74935e (Added Addition Program). The last word is the commit ID. A tag name can be used only once, so repeating v1.0 gives: fatal: tag 'v1.0' already exists. | No output.`,
+  `git tag | Lists all tags. | v1.0 and v2.0`,
+  `git log --oneline --decorate | Shows each tag next to the commit it marks. | 49950cb (HEAD -> master, tag: v1.0) Added Subtraction Program, f74935e (tag: v2.0) Added Addition Program, d9dcc77 Second commit..., c173621 Initial commit...`
+ ]},
+ {id:"e8", title:"Experiment 8", sub:"Cherry-pick a range of commits from source-branch", items:[
+  `# Part 1: Create source-branch`,
+  `git checkout -b source-branch | Creates source-branch and switches to it in one step. | Switched to a new branch 'source-branch'`,
+  `# Part 2: First commit (Addition)`,
+  `echo "Addition File" > Addition.py | Creates Addition.py with a line of text. | No output.`,
+  `git add Addition.py | Stages the file. | No output. A “LF will be replaced by CRLF” warning is normal on Windows.`,
+  `git commit -m "Added Addition Program" | Saves the first commit. Note its ID, here 0fd0aee. | [source-branch 0fd0aee] Added Addition Program, 1 file changed, 1 insertion(+), create mode 100644 Addition.py`,
+  `# Part 3: Second commit (Subtraction)`,
+  `echo "5-3" > Subtraction.py | Creates Subtraction.py. (touch Subtraction.py also works for an empty file.) | No output.`,
+  `cat Subtraction.py | Shows what is inside the file. | 5-3`,
+  `git add Subtraction.py | Stages the file. | No output.`,
+  `git commit -m "Added Subtraction Program" | Saves the second commit. Note its ID, here c702af9. | [source-branch c702af9] Added Subtraction Program, 1 file changed, 1 insertion(+)`,
+  `# Part 4: Third commit (Multiplication)`,
+  `echo "10*3=30" > Multiplication.py | Creates Multiplication.py. | No output.`,
+  `git add Multiplication.py | Stages the file. | No output.`,
+  `git commit -m "Added Multiplication program" | Saves the third commit. Note its ID, here 04ade79. | [source-branch 04ade79] Added Multiplication program, 1 file changed, 1 insertion(+)`,
+  `git log --oneline | Shows the history of source-branch with all three commits on top of master. | 04ade79 (HEAD -> source-branch) Added Multiplication program, c702af9 Added Subtraction Program, 0fd0aee Added Addition Program, d9dcc77 (master) Second commit..., c173621 Initial commit...`,
+  `# Part 5: Switch to master and cherry-pick the range`,
+  `git checkout master | Returns to master. The three new files are not here yet. | Switched to branch 'master'`,
+  `ls | Confirms master has only the old files. | Calculator.py README.md Student.java`,
+  `git cherry-pick 0fd0aee^..c702af9 | Copies a range of commits onto the current branch. 0fd0aee^ means start just before the Addition commit, and ..c702af9 means continue up to and including the Subtraction commit. Multiplication is left out. Put the older commit first: reversing the two IDs gives error: empty commit set passed. | [master f74935e] Added Addition Program, create mode 100644 Addition.py, then [master 49950cb] Added Subtraction Program, create mode 100644 Subtraction.py`,
+  `# Part 6: Verify`,
+  `git log --oneline | Shows the new history on master. The commit IDs are different from source-branch because cherry-pick creates new commits. | 49950cb (HEAD -> master) Added Subtraction Program, f74935e Added Addition Program, d9dcc77 Second commit..., c173621 Initial commit...`,
+  `ls | Verifies the files. Multiplication.py was not copied. | Addition.py Calculator.py README.md Student.java Subtraction.py`
+ ]},
+ {id:"e9", title:"Experiment 9", sub:"View the details of a specific commit", items:[
+  `# Part 1: Go to the repository`,
+  `cd "C:/Alvas/PM with Git/StudentManagement" | Opens your project folder. | Prompt shows (master)`,
+  `# Part 2: Find the commit ID`,
+  `git log --oneline | Lists the commits. The short code at the start of each line is the commit ID. | 49950cb (HEAD -> master, tag: v1.0, feature-branch) Added Subtraction Program, f74935e (tag: v2.0) Added Addition Program, d9dcc77 Second commit with Calculator and readme files, c173621 Initial commit with Student.java`,
+  `# Part 3: View one commit`,
+  `git show 49950cb | Shows everything about that commit: the full commit ID, author, email, date, message and the lines changed. In general the command is git show <commit-id>. | commit 49950cbf63a9f976578c0be7b7bfb7995ac1198d, Author: Pushpalatha <pushpalatha@aiet.org.in>, Date: Tue Nov 17 05:51:05 2026 +0530, Added Subtraction Program, diff --git a/Subtraction.py b/Subtraction.py, +5-3 (a + line means a line was added)`,
+  `# Part 4: View the latest commit`,
+  `git show HEAD | HEAD always points to the latest commit, so you do not need to type its ID. | Same details as above, because 49950cb is the latest commit`
+ ]},
+ {id:"e10", title:"Experiment 10", sub:"List commits by author and date range", items:[
+  `# Part 1: Go to the repository and view all commits`,
+  `cd "C:/Alvas/PM with Git" | Moves to the folder that holds your project. | Prompt shows /c/Alvas/PM with Git (master)`,
+  `cd StudentManagement | Enters the project. | Prompt shows .../StudentManagement (master)`,
+  `git log | Shows every commit with full ID, author and date, so you can pick the right dates for the filter. | Four commits, all by Pushpalatha, dated Tue Nov 17 2026`,
+  `# Part 2: The command asked in the question`,
+  `git log --author="JohnDoe" --since="2023-01-01" --until="2023-12-31" | Lists only the commits written by JohnDoe between 1 January 2023 and 31 December 2023. --author filters by name, --since is the start date and --until is the end date. | In the sample history of this experiment: Initial Commit, Added Student Module and Updated README (three commits by JohnDoe)`,
+  `# Part 3: Try it on your own repository`,
+  `git log --author="Pushpalatha" --since="2026-10-03" --until="2026-11-23" | Same filter, but with your name and dates that match your lab commits. | The four commits from Tue Nov 17 2026, each with Author: Pushpalatha`,
+  `git log --author="Pushpalatha" --since="2026-10-01" --until="2026-11-23" --oneline | Adds --oneline to show only the commit ID and message, one commit per line. | 49950cb (HEAD -> master, tag: v1.0, feature-branch) Added Subtraction Program, f74935e (tag: v2.0) Added Addition Program, d9dcc77 Second commit with Calculator and readme files, c173621 Initial commit with Student.java`
+ ]},
+ {id:"e11", title:"Experiment 11", sub:"Display the last five commits", items:[
+  `# Part 1: Go to the repository and view all commits`,
+  `cd "C:/Alvas/PM with Git" | Moves to the folder that holds your project. | Prompt shows /c/Alvas/PM with Git (master)`,
+  `cd StudentManagement | Enters the project. | Prompt shows .../StudentManagement (master)`,
+  `git log --oneline | Shows the complete history in one line per commit. | 49950cb (HEAD -> master, tag: v1.0, feature-branch) Added Subtraction Program, f74935e (tag: v2.0) Added Addition Program, d9dcc77 Second commit with Calculator and readme files, c173621 Initial commit with Student.java`,
+  `# Part 2: Limit the output to five commits`,
+  `git log -5 | Shows only the five most recent commits in full detail. | Up to five commits. This repository has only four, so all four are shown.`,
+  `git log -n 5 | The same thing written with -n. Use either one. | Same as git log -5`,
+  `# Part 3: Short format`,
+  `git log --oneline -5 | Shows the last five commits as one short line each. | 49950cb (HEAD -> master, tag: v1.0, feature-branch) Added Subtraction Program, f74935e (tag: v2.0) Added Addition Program, d9dcc77 Second commit..., c173621 Initial commit...`
+ ]},
+ {id:"e12", title:"Experiment 12", sub:"Undo a commit with git revert", items:[
+  `# Part 1: Create a commit to undo`,
+  `cd "C:/Alvas/PM with Git/StudentManagement" | Opens your project folder. | Prompt shows (master)`,
+  `echo "enter your name" >> login.py | Creates login.py with this line. One > overwrites a file, two >> add to the end. | No output.`,
+  `cat login.py | Shows the file contents. | enter your name`,
+  `git add login.py | Stages the file. | No output. A “LF will be replaced by CRLF” warning is normal on Windows.`,
+  `git commit -m "login page info" | Saves the commit that we will undo. Here its ID is abe5861. | [master abe5861] login page info, 2 files changed, 1 insertion(+), create mode 100644 Marks.java, create mode 100644 login.py`,
+  `# Part 2: View the history`,
+  `git log --oneline | Shows the commit ID that you will revert. | abe5861 (HEAD -> master) login page info, 49950cb (tag: v1.0, feature-branch) Added Subtraction Program, f74935e (tag: v2.0) Added Addition Program, d9dcc77 Second commit..., c173621 Initial commit...`,
+  `# Part 3: Undo the commit`,
+  `git revert abe5861 | Creates a new commit that reverses the changes of abe5861. The original commit stays in the history. For the question's ID the command is git revert abc123. Git opens the Vim editor with the message Revert "login page info". Press Esc, type :wq and press Enter to save and finish. | [master 6e23351] Revert "login page info", 2 files changed, 1 deletion(-), delete mode 100644 Marks.java, delete mode 100644 login.py`,
+  `git revert --no-edit abe5861 | Alternative to the line above. It skips the editor and uses the default message. Use only one of the two. | The same [master ...] Revert "login page info" line, with no editor`,
+  `# Part 4: Verify`,
+  `git log --oneline | The original commit is still there, with a new revert commit on top. | 6e23351 (HEAD -> master) Revert "login page info", abe5861 login page info, 49950cb (tag: v1.0, feature-branch) Added Subtraction Program, f74935e (tag: v2.0) Added Addition Program, ...`,
+  `git ls-files | Lists the files Git is tracking. login.py and Marks.java are gone. | Addition.py Calculator.py README.md Student.java Subtraction.py`
  ]}
 ];
 
@@ -370,7 +476,28 @@ draw();
 </script>
 <script>
 (function(){
-var EQ=["Initialize a new Git repository in a directory. Create a new file, add it to the staging area and commit the changes with an appropriate commit message.","Create a new branch named feature-branch. Switch to the master branch. Merge the feature-branch into master.","Write the commands to stash your changes, switch branches, and then apply the stashed changes.","Clone a remote Git repository to your local machine.","Fetch the latest changes from a remote repository and rebase your local branch onto the updated remote branch."];
+var EQ=["Initialize a new Git repository in a directory. Create a new file, add it to the staging area and commit the changes with an appropriate commit message.","Create a new branch named feature-branch. Switch to the master branch. Merge the feature-branch into master.","Write the commands to stash your changes, switch branches, and then apply the stashed changes.","Clone a remote Git repository to your local machine.","Fetch the latest changes from a remote repository and rebase your local branch onto the updated remote branch.",
+ "Collaboration and Remote Repositories: Write the command to merge \"feature-branch\" into \"master\" while providing a custom commit message for the merge.",
+ "Git Tags and Releases: Write the command to create a lightweight Git tag named \"v1.0\" for a commit in your local repository.",
+ "Advanced Git Operations: Write the command to cherry-pick a range of commits from \"source-branch\" to the current branch.",
+ "Analysing and Changing Git History: Given a commit ID, how would you use Git to view the details of that specific commit, including the author, date, and commit message?",
+ "Analysing and Changing Git History: Write the command to list all commits made by the author \"JohnDoe\" between \"2023-01-01\" and \"2023-12-31.\"",
+ "Analysing and Changing Git History: Write the command to display the last five commits in the repository's history.",
+ "Analysing and Changing Git History: Write the command to undo the changes introduced by the commit with the ID \"abc123\"."];
+var AIM=[
+ ["To create a project folder and initialize it as a Git repository with git init.","To set the author name and email with git config.","To create a file, check it with git status and add it to the staging area.","To commit the staged file with a message and view the history with git log."],
+ ["To create a new branch named feature-branch.","To switch between feature-branch and master.","To make and commit a change on feature-branch.","To merge feature-branch into master and delete the merged branch."],
+ ["To make an uncommitted change and save it away with git stash -u.","To list the saved work with git stash list.","To switch to another branch with a clean working folder.","To bring the stashed changes back with git stash apply and remove them with git stash drop."],
+ ["To choose a local folder for cloned projects.","To download a full copy of a remote repository with git clone.","To enter the cloned repository and check its status.","To confirm the remote connection with git remote -v."],
+ ["To set up two developers, Developer A and Developer B, from the same remote repository.","To push a commit from Developer A to GitHub.","To see Developer B's push rejected because the remote has newer work.","To use git fetch and git rebase to bring A's work under B's commit, then push successfully."],
+ ["To create feature-branch and add a new file, Marks.java, on it.","To switch back to the master branch.","To merge feature-branch into master with --no-ff and a custom commit message.","To verify the merge with git log --oneline and ls."],
+ ["To understand what a Git tag is and the difference between lightweight and annotated tags.","To create the lightweight tag v1.0 on the latest commit.","To tag an older commit by its commit ID.","To list the tags and view them with git show and git log --decorate."],
+ ["To understand that cherry-pick copies chosen commits to another branch without merging the whole branch.","To create source-branch with three separate commits.","To cherry-pick a range of commits (Addition and Subtraction, but not Multiplication) onto master.","To verify that new commit IDs were created and that only the picked files were copied."],
+ ["To understand that every commit has a unique commit ID (hash).","To view the details of a specific commit with git show <commit-id>.","To read the author, email, date, message and changes in the output.","To view the latest commit with git show HEAD."],
+ ["To filter the commit history by author with --author.","To limit the history to a date range with --since and --until.","To list the commits of JohnDoe for 2023 and the commits of your own repository.","To show a compact result with --oneline."],
+ ["To review recent history with git log.","To limit the output to the last five commits with -5 or -n 5.","To show those commits in short form with git log --oneline -5.","To confirm that only the most recent commits are displayed."],
+ ["To understand that git revert undoes a commit by creating a new commit, without deleting history.","To create a commit (login page info) that will be undone.","To revert it with git revert, saving the message in Vim or skipping the editor with --no-edit.","To verify that the original commit remains in the history and its files are removed."]
+];
 function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!==undefined)e.textContent=x;return e}
 var d=el("section");d.id="dash";
 var h=el("div","head"),h2=el("h2","","Dashboard");h2.appendChild(el("small","","Tap a card to jump to its answer."));h.appendChild(h2);d.appendChild(h);
@@ -381,6 +508,7 @@ EXPS.forEach(function(ex,i){
  g1.appendChild(tile("#"+ex.id,ex.title,ex.sub,EQ[i]));
  var s=document.getElementById(ex.id),p=el("p","qq");p.appendChild(el("b","","Question: "));p.appendChild(document.createTextNode(EQ[i]));
  s.insertBefore(p,s.querySelector(".list"));
+ var am=el("div","aim");am.appendChild(el("b","","Aim:"));var ol=el("ol");AIM[i].forEach(function(t){ol.appendChild(el("li","",t))});am.appendChild(ol);s.insertBefore(am,s.querySelector(".list"));
 });
 d.appendChild(g1);
 d.appendChild(el("div","sub2","CIE questions (Python)"));
