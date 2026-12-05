@@ -1,8 +1,8 @@
 # Git Lab Commands
 
-Tap-to-copy Git commands for Experiments 1 to 5 (Project Management with Git, 1BCSL307A).
+Tap-to-copy Git commands for Experiments 1 to 12 (Project Management with Git, 1BCSL307A).
 
-- `index.html` – the whole site in one file. Quick / With explanations switch, expected output for each command, Copy all and an AI prompt button per experiment.
+- `index.html` – the whole site in one file. An Aim for every experiment, Quick / With explanations switch, expected output for each command, Copy all and an AI prompt button per experiment.
 
 ## Push to GitHub
 
