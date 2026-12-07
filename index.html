@@ -65,10 +65,39 @@ body.quick .exp,body.quick .out{display:none}
 .dash{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px;margin-bottom:6px}.tile{display:block;text-decoration:none;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:12px}.tile:active{background:var(--flash)}.tile b{color:var(--accent);font:700 .72rem system-ui,sans-serif;text-transform:uppercase;letter-spacing:.04em}.tile strong{display:block;margin:4px 0;font-size:.95rem;line-height:1.3}.tile p{margin:0;font-size:.8rem;color:var(--muted);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}.qq b{color:var(--accent)}.you{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:12px;margin-top:16px}.you h2{font-size:1rem}.you .g{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px}.you label{display:block;font:600 .76rem system-ui,sans-serif;color:var(--muted);margin:6px 0 2px}.you input{width:100%;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font:inherit;font-size:.9rem}.you p{margin:8px 0 0;font-size:.78rem;color:var(--muted)}
 .tags{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 12px}.tags span{font:.76rem/1.3 system-ui,sans-serif;padding:3px 10px;border-radius:999px;background:var(--out);color:var(--muted);border:1px solid var(--line)}.tags b{color:var(--accent)}.qq{margin:6px 0 0;font-size:.92rem}.qcard{margin-top:22px;padding-top:6px;border-top:2px solid var(--line)}.qcard h3{font:700 1rem/1.3 Georgia,serif;margin:12px 0 0}.cblock{background:var(--surface);border:1px solid var(--line);border-radius:10px;margin-top:10px;overflow:hidden}.chead{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 12px;border-bottom:1px solid var(--line);font:600 .82rem system-ui,sans-serif}.chead i{font-style:normal;font-weight:400;color:var(--muted);margin-left:8px}.cblock pre{margin:0;padding:10px 12px;overflow-x:auto;font:.82rem/1.45 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;cursor:pointer}.sub2{margin:14px 0 0;font:700 .8rem system-ui,sans-serif;color:var(--note);text-transform:uppercase;letter-spacing:.04em}
 .aim{margin:8px 0 12px;font-size:.92rem}.aim b{color:var(--accent)}.aim ol{margin:4px 0 0;padding-left:22px}.aim li{margin:2px 0}
+.res{margin:14px 0 4px;font-size:.92rem}.res b{color:var(--accent)}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
+<style>
+#lock{display:none;position:fixed;inset:0;z-index:9999;background:var(--bg);color:var(--ink);align-items:center;justify-content:center;padding:20px;box-sizing:border-box}
+html.locked #lock{display:flex}
+html.locked body>*:not(#lock){display:none!important}
+#lock .box{width:100%;max-width:300px;text-align:center}
+#lock h1{font-size:1.25rem;margin:0 0 4px}#lock p{margin:0 0 16px;color:var(--muted);font-size:.9rem}
+#lock .dots{display:flex;justify-content:center;gap:12px;margin-bottom:8px}
+#lock .dots i{width:14px;height:14px;border-radius:50%;border:2px solid var(--accent);display:block}
+#lock .dots i.on{background:var(--accent)}
+#lock .msg{min-height:20px;color:#b3261e;font-size:.85rem;margin-bottom:8px}
+#lock .pad{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+#lock .pad button{font:inherit;font-size:1.3rem;padding:14px 0;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer}
+#lock .pad button:active{background:var(--flash)}
+#lock .box.shake{animation:lk .3s}
+@keyframes lk{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+</style>
+<script>
+try{if(sessionStorage.getItem("gitlab_ok")!=="1")document.documentElement.classList.add("locked")}catch(e){document.documentElement.classList.add("locked")}
+</script>
 </head>
 <body>
+<div id="lock" role="dialog" aria-label="Enter code">
+ <div class="box" id="lockbox">
+  <h1>Git Lab Commands</h1>
+  <p>Enter the 4-digit code to open</p>
+  <div class="dots" id="lockdots"><i></i><i></i><i></i><i></i></div>
+  <div class="msg" id="lockmsg"></div>
+  <div class="pad" id="lockpad"></div>
+ </div>
+</div>
 <header>
   <h1>Git Lab Commands</h1>
   <div class="seg" role="group" aria-label="View mode">
@@ -259,6 +288,8 @@ var EXPS = [
   `git checkout master | Returns to master. The three new files are not here yet. | Switched to branch 'master'`,
   `ls | Confirms master has only the old files. | Calculator.py README.md Student.java`,
   `git cherry-pick 0fd0aee^..c702af9 | Copies a range of commits onto the current branch. 0fd0aee^ means start just before the Addition commit, and ..c702af9 means continue up to and including the Subtraction commit. Multiplication is left out. Put the older commit first: reversing the two IDs gives error: empty commit set passed. | [master f74935e] Added Addition Program, create mode 100644 Addition.py, then [master 49950cb] Added Subtraction Program, create mode 100644 Subtraction.py`,
+  `git cherry-pick 0fd0aee c702af9 | Optional alternative: lists the commits one by one, oldest first. Use it if 0fd0aee^ gives a bad revision error, which happens when 0fd0aee is the very first commit. Use only one of the two. | The same two [master ...] lines, one for Addition and one for Subtraction`,
+  `git cherry-pick a1b2c3d^..b2c3d4e | General form of the range command, with example IDs. Replace a1b2c3d with the oldest commit and b2c3d4e with the newest commit you want to copy. | Not run in the lab. Use your own commit IDs.`,
   `# Part 6: Verify`,
   `git log --oneline | Shows the new history on master. The commit IDs are different from source-branch because cherry-pick creates new commits. | 49950cb (HEAD -> master) Added Subtraction Program, f74935e Added Addition Program, d9dcc77 Second commit..., c173621 Initial commit...`,
   `ls | Verifies the files. Multiplication.py was not copied. | Addition.py Calculator.py README.md Student.java Subtraction.py`
@@ -269,6 +300,7 @@ var EXPS = [
   `# Part 2: Find the commit ID`,
   `git log --oneline | Lists the commits. The short code at the start of each line is the commit ID. | 49950cb (HEAD -> master, tag: v1.0, feature-branch) Added Subtraction Program, f74935e (tag: v2.0) Added Addition Program, d9dcc77 Second commit with Calculator and readme files, c173621 Initial commit with Student.java`,
   `# Part 3: View one commit`,
+  `git show <commit-id> | The syntax. Replace <commit-id> with the ID you found in git log. | The details of that commit`,
   `git show 49950cb | Shows everything about that commit: the full commit ID, author, email, date, message and the lines changed. In general the command is git show <commit-id>. | commit 49950cbf63a9f976578c0be7b7bfb7995ac1198d, Author: Pushpalatha <pushpalatha@aiet.org.in>, Date: Tue Nov 17 05:51:05 2026 +0530, Added Subtraction Program, diff --git a/Subtraction.py b/Subtraction.py, +5-3 (a + line means a line was added)`,
   `# Part 4: View the latest commit`,
   `git show HEAD | HEAD always points to the latest commit, so you do not need to type its ID. | Same details as above, because 49950cb is the latest commit`
@@ -280,6 +312,7 @@ var EXPS = [
   `git log | Shows every commit with full ID, author and date, so you can pick the right dates for the filter. | Four commits, all by Pushpalatha, dated Tue Nov 17 2026`,
   `# Part 2: The command asked in the question`,
   `git log --author="JohnDoe" --since="2023-01-01" --until="2023-12-31" | Lists only the commits written by JohnDoe between 1 January 2023 and 31 December 2023. --author filters by name, --since is the start date and --until is the end date. | In the sample history of this experiment: Initial Commit, Added Student Module and Updated README (three commits by JohnDoe)`,
+  `git log --author="JohnDoe" --since="2023-01-01" --until="2023-12-31" --oneline | The same JohnDoe command in short form: one line per commit. | In the sample history: a12bc34 Initial Commit, c34de56 Added Student Module, e56fg78 Updated README`,
   `# Part 3: Try it on your own repository`,
   `git log --author="Pushpalatha" --since="2026-10-03" --until="2026-11-23" | Same filter, but with your name and dates that match your lab commits. | The four commits from Tue Nov 17 2026, each with Author: Pushpalatha`,
   `git log --author="Pushpalatha" --since="2026-10-01" --until="2026-11-23" --oneline | Adds --oneline to show only the commit ID and message, one commit per line. | 49950cb (HEAD -> master, tag: v1.0, feature-branch) Added Subtraction Program, f74935e (tag: v2.0) Added Addition Program, d9dcc77 Second commit with Calculator and readme files, c173621 Initial commit with Student.java`
@@ -305,8 +338,9 @@ var EXPS = [
   `# Part 2: View the history`,
   `git log --oneline | Shows the commit ID that you will revert. | abe5861 (HEAD -> master) login page info, 49950cb (tag: v1.0, feature-branch) Added Subtraction Program, f74935e (tag: v2.0) Added Addition Program, d9dcc77 Second commit..., c173621 Initial commit...`,
   `# Part 3: Undo the commit`,
-  `git revert abe5861 | Creates a new commit that reverses the changes of abe5861. The original commit stays in the history. For the question's ID the command is git revert abc123. Git opens the Vim editor with the message Revert "login page info". Press Esc, type :wq and press Enter to save and finish. | [master 6e23351] Revert "login page info", 2 files changed, 1 deletion(-), delete mode 100644 Marks.java, delete mode 100644 login.py`,
+  `git revert abe5861 | Creates a new commit that reverses the changes of abe5861. The original commit stays in the history. Git opens the Vim editor with the message Revert "login page info". Press Esc, type :wq and press Enter to save and finish. | [master 6e23351] Revert "login page info", 2 files changed, 1 deletion(-), delete mode 100644 Marks.java, delete mode 100644 login.py`,
   `git revert --no-edit abe5861 | Alternative to the line above. It skips the editor and uses the default message. Use only one of the two. | The same [master ...] Revert "login page info" line, with no editor`,
+  `git revert abc123 | The command for the question. It reverts the commit with ID abc123 (an example ID; in this lab the commit was abe5861). | A new commit with the message Revert followed by the original message of abc123`,
   `# Part 4: Verify`,
   `git log --oneline | The original commit is still there, with a new revert commit on top. | 6e23351 (HEAD -> master) Revert "login page info", abe5861 login page info, 49950cb (tag: v1.0, feature-branch) Added Subtraction Program, f74935e (tag: v2.0) Added Addition Program, ...`,
   `git ls-files | Lists the files Git is tracking. login.py and Marks.java are gone. | Addition.py Calculator.py README.md Student.java Subtraction.py`
@@ -498,6 +532,20 @@ var AIM=[
  ["To review recent history with git log.","To limit the output to the last five commits with -5 or -n 5.","To show those commits in short form with git log --oneline -5.","To confirm that only the most recent commits are displayed."],
  ["To understand that git revert undoes a commit by creating a new commit, without deleting history.","To create a commit (login page info) that will be undone.","To revert it with git revert, saving the message in Vim or skipping the editor with --no-edit.","To verify that the original commit remains in the history and its files are removed."]
 ];
+var RES=[
+ "A Git repository was initialized, a new file was added to the staging area and committed with a message, and the commit was confirmed with git log.",
+ "feature-branch was created, a change was committed on it, and it was merged into master. The merged branch was then deleted.",
+ "Uncommitted work was saved with git stash -u, the branch was switched, and the stashed changes were restored with git stash apply and removed with git stash drop.",
+ "The remote repository was cloned into a local folder and the remote connection was verified with git remote -v.",
+ "Developer B's rejected push was resolved by fetching the remote changes and rebasing, after which both developers' commits appeared in one straight history on the remote.",
+ "feature-branch was merged into master with git merge --no-ff and the custom message Merged feature-branch into master. Marks.java is now present on master and the merge commit is visible in git log --oneline.",
+ "The lightweight tags v1.0 (latest commit) and v2.0 (commit f74935e) were created and verified with git tag, git show and git log --oneline --decorate.",
+ "The Addition and Subtraction commits were cherry-picked from source-branch onto master with git cherry-pick 0fd0aee^..c702af9. The Multiplication commit was not copied, and the new commits received different commit IDs.",
+ "The details of a specific commit (commit ID, author, email, date, message and changes) were viewed with git show <commit-id>, and the latest commit was viewed with git show HEAD.",
+ "Commits were filtered by author and date range using git log with --author, --since and --until, and shown in short form with --oneline.",
+ "The last five commits were displayed with git log -5 and in short form with git log --oneline -5.",
+ "The commit abe5861 was undone with git revert. A new revert commit was created, the original commit stayed in the history, and login.py and Marks.java were removed from the project."
+];
 function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!==undefined)e.textContent=x;return e}
 var d=el("section");d.id="dash";
 var h=el("div","head"),h2=el("h2","","Dashboard");h2.appendChild(el("small","","Tap a card to jump to its answer."));h.appendChild(h2);d.appendChild(h);
@@ -509,6 +557,7 @@ EXPS.forEach(function(ex,i){
  var s=document.getElementById(ex.id),p=el("p","qq");p.appendChild(el("b","","Question: "));p.appendChild(document.createTextNode(EQ[i]));
  s.insertBefore(p,s.querySelector(".list"));
  var am=el("div","aim");am.appendChild(el("b","","Aim:"));var ol=el("ol");AIM[i].forEach(function(t){ol.appendChild(el("li","",t))});am.appendChild(ol);s.insertBefore(am,s.querySelector(".list"));
+ var rs=el("div","res");rs.appendChild(el("b","","Result: "));rs.appendChild(document.createTextNode(RES[i]));s.appendChild(rs);
 });
 d.appendChild(g1);
 d.appendChild(el("div","sub2","CIE questions (Python)"));
@@ -538,6 +587,36 @@ F.forEach(function(f){var w=el("div"),l=el("label","",f[1]),i=el("input");i.type
 b.appendChild(g);
 b.appendChild(el("p","","Type once and every command and code block below updates, including what Copy gives you. If python is not found on Windows, use py. The code command needs VS Code added to PATH."));
 app.insertBefore(b,app.firstChild);paint();
+})();
+</script>
+<script>
+(function(){
+ var HASH="cc25434de64bfb093e2bcac6f6bf4def83412d055bf83fbde5a93e73093594c4", SALT="gitlab-lock:", code="";
+ var root=document.documentElement, box=document.getElementById("lockbox"),
+     dots=document.querySelectorAll("#lockdots i"), msg=document.getElementById("lockmsg"),
+     pad=document.getElementById("lockpad");
+ if(!root.classList.contains("locked"))return;
+ function draw(){for(var i=0;i<4;i++)dots[i].className=i<code.length?"on":""}
+ function hex(buf){return Array.prototype.map.call(new Uint8Array(buf),function(b){return("0"+b.toString(16)).slice(-2)}).join("")}
+ function bad(t){msg.textContent=t;box.classList.remove("shake");void box.offsetWidth;box.classList.add("shake");code="";draw()}
+ function check(){
+  if(!(window.crypto&&crypto.subtle)){bad("Open the site over https");return}
+  crypto.subtle.digest("SHA-256",new TextEncoder().encode(SALT+code)).then(function(b){
+   if(hex(b)===HASH){try{sessionStorage.setItem("gitlab_ok","1")}catch(e){}root.classList.remove("locked")}
+   else bad("Wrong code, try again");
+  });
+ }
+ function press(d){if(code.length>=4)return;msg.textContent="";code+=d;draw();if(code.length===4)check()}
+ function back(){code=code.slice(0,-1);draw()}
+ ["1","2","3","4","5","6","7","8","9","C","0","\u232b"].forEach(function(k){
+  var b=document.createElement("button");b.type="button";b.textContent=k;
+  b.onclick=function(){k==="C"?(code="",draw()):k==="\u232b"?back():press(k)};
+  pad.appendChild(b);
+ });
+ document.addEventListener("keydown",function(e){
+  if(!root.classList.contains("locked"))return;
+  if(/^[0-9]$/.test(e.key))press(e.key);else if(e.key==="Backspace")back();
+ });
 })();
 </script>
 </body>
