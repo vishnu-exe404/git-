@@ -71,7 +71,22 @@ body.quick .exp,body.quick .out{display:none}
 <style>
 #lock{display:none;position:fixed;inset:0;z-index:9999;background:var(--bg);color:var(--ink);align-items:center;justify-content:center;padding:20px;box-sizing:border-box}
 html.locked #lock{display:flex}
-html.locked body>*:not(#lock){display:none!important}
+html.locked body>*:not(#lock):not(#padmin){display:none!important}
+html.admin body>*:not(#padmin){display:none!important}
+#padmin{display:none;background:var(--bg);color:var(--ink);min-height:100vh;padding:20px 16px 40px;box-sizing:border-box}
+html.admin #padmin{display:block}
+#padmin .wrap{max-width:460px;margin:0 auto}
+#padmin h2{font:700 1.4rem/1.2 Georgia,"Times New Roman",serif;margin:0 0 6px}
+#padmin .sub{margin:0 0 18px;color:var(--muted);font-size:.92rem}
+#padmin .card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px;margin-bottom:14px}
+#padmin label{display:block;font-weight:600;font-size:.9rem;margin:10px 0 4px}
+#padmin input{width:100%;font:inherit;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);box-sizing:border-box}
+#padmin button{font:600 .95rem system-ui,sans-serif;padding:10px 16px;border-radius:8px;border:1px solid var(--accent);background:var(--accent);color:var(--accent-ink);cursor:pointer;margin-top:12px}
+#padmin .msg{min-height:20px;margin-top:8px;font-size:.88rem;color:#d93f3f}
+#padmin .msg.ok{color:var(--accent)}
+#padmin pre{background:var(--out);border:1px solid var(--line);border-radius:8px;padding:10px;font-size:.8rem;word-break:break-all;white-space:pre-wrap;margin:8px 0 0}
+#padmin ol{padding-left:20px;margin:8px 0 0;font-size:.9rem}#padmin li{margin:4px 0}
+#padmin .hide{display:none}#padmin a{color:var(--accent)}
 #lock .box{width:100%;max-width:300px;text-align:center}
 #lock h1{font-size:1.25rem;margin:0 0 4px}#lock p{margin:0 0 16px;color:var(--muted);font-size:.9rem}
 #lock .dots{display:flex;justify-content:center;gap:12px;margin-bottom:8px}
@@ -81,10 +96,13 @@ html.locked body>*:not(#lock){display:none!important}
 #lock .pad{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
 #lock .pad button{font:inherit;font-size:1.3rem;padding:14px 0;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer}
 #lock .pad button:active{background:var(--flash)}
+.lkfoot{text-align:center;font-size:.85rem;margin:24px 0 32px}.lkfoot a{color:var(--accent)}
+#lock .lkchg{display:inline-block;margin-top:18px;font-size:.85rem;color:var(--accent)}
 #lock .box.shake{animation:lk .3s}
 @keyframes lk{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
 </style>
 <script>
+if(location.hash==="#change-pin")document.documentElement.classList.add("admin");
 try{if(sessionStorage.getItem("gitlab_ok")!=="1")document.documentElement.classList.add("locked")}catch(e){document.documentElement.classList.add("locked")}
 </script>
 </head>
@@ -96,6 +114,39 @@ try{if(sessionStorage.getItem("gitlab_ok")!=="1")document.documentElement.classL
   <div class="dots" id="lockdots"><i></i><i></i><i></i><i></i></div>
   <div class="msg" id="lockmsg"></div>
   <div class="pad" id="lockpad"></div>
+  <a class="lkchg" href="#change-pin">Change PIN</a>
+ </div>
+</div>
+<div id="padmin">
+ <div class="wrap">
+  <h2>Change the lock PIN</h2>
+  <p class="sub">Only the owner should use this page. <a href="#">Back to site</a></p>
+  <div class="card" id="pa_gate">
+   <label for="pa_pw">Password</label>
+   <input id="pa_pw" type="password" autocomplete="off">
+   <button id="pa_go" type="button">Continue</button>
+   <div class="msg" id="pa_gmsg"></div>
+  </div>
+  <div class="card hide" id="pa_set">
+   <label for="pa_p1">New 4-digit PIN</label>
+   <input id="pa_p1" type="password" inputmode="numeric" maxlength="4" autocomplete="off">
+   <label for="pa_p2">Confirm new PIN</label>
+   <input id="pa_p2" type="password" inputmode="numeric" maxlength="4" autocomplete="off">
+   <button id="pa_mk" type="button">Create new PIN line</button>
+   <div class="msg" id="pa_pmsg"></div>
+  </div>
+  <div class="card hide" id="pa_out">
+   <strong>PIN changed on this device</strong>
+   <p class="sub" style="margin:6px 0 0">To make it work on every device, update the website on GitHub:</p>
+   <pre id="pa_code"></pre>
+   <button id="pa_cp" type="button">Copy</button>
+   <ol>
+    <li>Open your GitHub repository and click <b>index.html</b>, then the pencil icon.</li>
+    <li>Press Ctrl+F and search for <b>var LOCK_HASH</b>. Replace that whole line with the line above.</li>
+    <li>Click <b>Commit changes</b>. After a minute or two the new PIN works on every device.</li>
+   </ol>
+   <button id="pa_reset" type="button" style="background:transparent;color:var(--ink);border-color:var(--line)">Reset this device to the website PIN</button>
+  </div>
  </div>
 </div>
 <header>
@@ -109,6 +160,7 @@ try{if(sessionStorage.getItem("gitlab_ok")!=="1")document.documentElement.classL
 </header>
 <nav><div id="tabs"></div></nav>
 <main id="app"></main>
+<p class="lkfoot"><a href="#change-pin">Change PIN</a> &middot; <a href="#" onclick="try{sessionStorage.removeItem('gitlab_ok')}catch(e){}location.hash='';location.reload();return false">Lock now</a></p>
 <div id="toast" role="status" aria-live="polite"></div>
 
 <script>
@@ -145,7 +197,18 @@ var EXPS = [
   "echo My name is Pushpalatha > MyFirstFile.txt | Creates another file to practice the same flow. | No output.",
   "git add MyFirstFile.txt | Stages the second file. | No output.",
   "git ls-files | Lists every file Git is tracking. | MyFirstFile.txt and aboutMe.txt",
-  'git commit -m "Added first file" | Commits the second file. | [master 1ad7166] Added first file'
+  'git commit -m "Added first file" | Commits the second file. | [master 1ad7166] Added first file',
+  `# Extra commands from your lab list (optional)`,
+  `git add . | Stages every new or changed file in one go. Nothing is left to add here. | No output.`,
+  `echo filename.ext | Just prints the text you give it. It does not create a file. | filename.ext`,
+  `mkdir foldername | Makes a practice folder. | No output.`,
+  `echo -n "" > filename.ext | Creates an empty file. -n means no new line is added. | No output.`,
+  `echo "Data Content" >> filename.ext | Adds a line to the end of the file. A single > would overwrite it. | No output.`,
+  `cat filename.ext | Shows the file. | Data Content`,
+  `rm filename.ext | Deletes the practice file. | No output.`,
+  `rm -r foldername | Deletes the practice folder and everything inside it. | No output.`,
+  `git config --global --add safe.directory C:/Users/AIET/deptofcse | Lab PC fix: tells Git to trust a folder that another user owns, which removes the dubious ownership error. Change the path to your own folder. | No output.`,
+  `git config --global --get-all safe.directory | Lists the trusted folders. | C:/Users/AIET/deptofcse`
  ]},
  {id:"e2", title:"Experiment 2", sub:"Create a branch, switch to master, merge", items:[
   "# Part 1: Create a branch",
@@ -187,8 +250,9 @@ var EXPS = [
   "git status | Shows the file modified again. | Changes not staged for commit",
   "# Part 4: Remove the stash",
   "git stash drop | Deletes the top stash entry now that it has been applied. | Dropped refs/stash@{0} (...)",
-  "git stash pop | Optional: applies and deletes the stash in one step. | Same as apply, then drops it",
-  "git stash clear | WARNING: deletes all stashes and the work saved in them. Optional. | No output."
+  "git stash clear | WARNING: deletes all stashes and the work saved in them. Optional. | No output.",
+  `# Optional (use instead of apply and drop)`,
+  `git stash pop | Applies the newest stash and deletes it in one step. Use it instead of git stash apply followed by git stash drop. It fails with No stash entries found if the stash is already empty. | Same as apply, then drops it`
  ]},
  {id:"e4", title:"Experiment 4", sub:"Clone a remote repository", items:[
   "# Part 1: Choose where to store it",
@@ -263,9 +327,11 @@ var EXPS = [
   `git tag | Lists all tags to verify. | v1.0`,
   `git show v1.0 | Shows the commit that the tag points to. | commit 49950cbf63a9f976578c0be7b7bfb7995ac1198d, Author: Pushpalatha <pushpalatha@aiet.org.in>, Date: Tue Nov 17 05:51:05 2026 +0530, Added Subtraction Program`,
   `# Part 3: Tag a specific older commit`,
-  `git tag v2.0 f74935e | Creates tag v2.0 on the commit with ID f74935e (Added Addition Program). The last word is the commit ID. A tag name can be used only once, so repeating v1.0 gives: fatal: tag 'v1.0' already exists. | No output.`,
+  `git tag v2.0 f74935e | Creates tag v2.0 on the commit with ID f74935e (Added Addition Program). The last word is the commit ID (yours will be different, so copy it from git log --oneline). A tag name can be used only once, so repeating v1.0 gives: fatal: tag 'v1.0' already exists. | No output.`,
   `git tag | Lists all tags. | v1.0 and v2.0`,
-  `git log --oneline --decorate | Shows each tag next to the commit it marks. | 49950cb (HEAD -> master, tag: v1.0) Added Subtraction Program, f74935e (tag: v2.0) Added Addition Program, d9dcc77 Second commit..., c173621 Initial commit...`
+  `git log --oneline --decorate | Shows each tag next to the commit it marks. | 49950cb (HEAD -> master, tag: v1.0) Added Subtraction Program, f74935e (tag: v2.0) Added Addition Program, d9dcc77 Second commit..., c173621 Initial commit...`,
+  `# Optional (only if your project is on the D: drive)`,
+  `cd D:/GitProjects/StudentManagement | Same as the first step, for a project kept on the D: drive as in the lab sheet. It fails if that folder does not exist on your computer. | Prompt shows the new folder`
  ]},
  {id:"e8", title:"Experiment 8", sub:"Cherry-pick a range of commits from source-branch", items:[
   `# Part 1: Create source-branch`,
@@ -287,12 +353,15 @@ var EXPS = [
   `# Part 5: Switch to master and cherry-pick the range`,
   `git checkout master | Returns to master. The three new files are not here yet. | Switched to branch 'master'`,
   `ls | Confirms master has only the old files. | Calculator.py README.md Student.java`,
-  `git cherry-pick 0fd0aee^..c702af9 | Copies a range of commits onto the current branch. 0fd0aee^ means start just before the Addition commit, and ..c702af9 means continue up to and including the Subtraction commit. Multiplication is left out. Put the older commit first: reversing the two IDs gives error: empty commit set passed. | [master f74935e] Added Addition Program, create mode 100644 Addition.py, then [master 49950cb] Added Subtraction Program, create mode 100644 Subtraction.py`,
-  `git cherry-pick 0fd0aee c702af9 | Optional alternative: lists the commits one by one, oldest first. Use it if 0fd0aee^ gives a bad revision error, which happens when 0fd0aee is the very first commit. Use only one of the two. | The same two [master ...] lines, one for Addition and one for Subtraction`,
-  `git cherry-pick a1b2c3d^..b2c3d4e | General form of the range command, with example IDs. Replace a1b2c3d with the oldest commit and b2c3d4e with the newest commit you want to copy. | Not run in the lab. Use your own commit IDs.`,
+  `git cherry-pick 0fd0aee^..c702af9 | Copies a range of commits onto the current branch. 0fd0aee^ means start just before the Addition commit, and ..c702af9 means continue up to and including the Subtraction commit. Multiplication is left out. Put the older commit first: reversing the two IDs gives error: empty commit set passed. Your IDs will be different, so copy yours from git log --oneline. General form: git cherry-pick oldest-id^..newest-id. If the oldest commit is the very first commit, 0fd0aee^ gives a bad revision error, so list the commits one by one instead: git cherry-pick 0fd0aee c702af9 (do not run this after the range command). | [master f74935e] Added Addition Program, create mode 100644 Addition.py, then [master 49950cb] Added Subtraction Program, create mode 100644 Subtraction.py`,
   `# Part 6: Verify`,
   `git log --oneline | Shows the new history on master. The commit IDs are different from source-branch because cherry-pick creates new commits. | 49950cb (HEAD -> master) Added Subtraction Program, f74935e Added Addition Program, d9dcc77 Second commit..., c173621 Initial commit...`,
-  `ls | Verifies the files. Multiplication.py was not copied. | Addition.py Calculator.py README.md Student.java Subtraction.py`
+  `ls | Verifies the files. Multiplication.py was not copied. | Addition.py Calculator.py README.md Student.java Subtraction.py`,
+  `# Optional and alternative commands (run only if needed)`,
+  `touch Subtraction.py | Another way to create an empty file, instead of echo. | No output.`,
+  `git cherry-pick 0fd0aee c702af9 | Alternative to the range command: lists the commits one by one, oldest first. Run it instead of the range command, not after it. | The same two [master ...] lines`,
+  `git cherry-pick 0fd0aee <middle-commit-hash> c702af9 | General form for three or more commits, oldest first. Replace <middle-commit-hash> with a real ID, or remove it if you have only two commits. | One [master ...] line per commit`,
+  `git cherry-pick a1b2c3d^..b2c3d4e | General form of the range command. Replace both IDs with yours. | One [master ...] line per commit`
  ]},
  {id:"e9", title:"Experiment 9", sub:"View the details of a specific commit", items:[
   `# Part 1: Go to the repository`,
@@ -300,10 +369,11 @@ var EXPS = [
   `# Part 2: Find the commit ID`,
   `git log --oneline | Lists the commits. The short code at the start of each line is the commit ID. | 49950cb (HEAD -> master, tag: v1.0, feature-branch) Added Subtraction Program, f74935e (tag: v2.0) Added Addition Program, d9dcc77 Second commit with Calculator and readme files, c173621 Initial commit with Student.java`,
   `# Part 3: View one commit`,
-  `git show <commit-id> | The syntax. Replace <commit-id> with the ID you found in git log. | The details of that commit`,
-  `git show 49950cb | Shows everything about that commit: the full commit ID, author, email, date, message and the lines changed. In general the command is git show <commit-id>. | commit 49950cbf63a9f976578c0be7b7bfb7995ac1198d, Author: Pushpalatha <pushpalatha@aiet.org.in>, Date: Tue Nov 17 05:51:05 2026 +0530, Added Subtraction Program, diff --git a/Subtraction.py b/Subtraction.py, +5-3 (a + line means a line was added)`,
+  `git show 49950cb | Shows everything about that commit: the full commit ID, author, email, date, message and the lines changed. In general the command is git show followed by a commit ID. Your ID will be different, so copy yours from git log --oneline. | commit 49950cbf63a9f976578c0be7b7bfb7995ac1198d, Author: Pushpalatha <pushpalatha@aiet.org.in>, Date: Tue Nov 17 05:51:05 2026 +0530, Added Subtraction Program, diff --git a/Subtraction.py b/Subtraction.py, +5-3 (a + line means a line was added)`,
   `# Part 4: View the latest commit`,
-  `git show HEAD | HEAD always points to the latest commit, so you do not need to type its ID. | Same details as above, because 49950cb is the latest commit`
+  `git show HEAD | HEAD always points to the latest commit, so you do not need to type its ID. | Same details as above, because 49950cb is the latest commit`,
+  `# Optional (syntax only)`,
+  `git show <commit-id> | The syntax. Replace <commit-id> with an ID from git log --oneline and do not type the angle brackets. | The details of that commit`
  ]},
  {id:"e10", title:"Experiment 10", sub:"List commits by author and date range", items:[
   `# Part 1: Go to the repository and view all commits`,
@@ -315,7 +385,9 @@ var EXPS = [
   `git log --author="JohnDoe" --since="2023-01-01" --until="2023-12-31" --oneline | The same JohnDoe command in short form: one line per commit. | In the sample history: a12bc34 Initial Commit, c34de56 Added Student Module, e56fg78 Updated README`,
   `# Part 3: Try it on your own repository`,
   `git log --author="Pushpalatha" --since="2026-10-03" --until="2026-11-23" | Same filter, but with your name and dates that match your lab commits. | The four commits from Tue Nov 17 2026, each with Author: Pushpalatha`,
-  `git log --author="Pushpalatha" --since="2026-10-01" --until="2026-11-23" --oneline | Adds --oneline to show only the commit ID and message, one commit per line. | 49950cb (HEAD -> master, tag: v1.0, feature-branch) Added Subtraction Program, f74935e (tag: v2.0) Added Addition Program, d9dcc77 Second commit with Calculator and readme files, c173621 Initial commit with Student.java`
+  `git log --author="Pushpalatha" --since="2026-10-01" --until="2026-11-23" --oneline | Adds --oneline to show only the commit ID and message, one commit per line. | 49950cb (HEAD -> master, tag: v1.0, feature-branch) Added Subtraction Program, f74935e (tag: v2.0) Added Addition Program, d9dcc77 Second commit with Calculator and readme files, c173621 Initial commit with Student.java`,
+  `# Optional (lab sheet example)`,
+  `git log --author="Pushpalatha" --since="2023-10-03" --until="2023-11-23" | The lab sheet example with 2023 dates. Your commits are from 2026, so nothing is listed. | No commits shown`
  ]},
  {id:"e11", title:"Experiment 11", sub:"Display the last five commits", items:[
   `# Part 1: Go to the repository and view all commits`,
@@ -338,12 +410,13 @@ var EXPS = [
   `# Part 2: View the history`,
   `git log --oneline | Shows the commit ID that you will revert. | abe5861 (HEAD -> master) login page info, 49950cb (tag: v1.0, feature-branch) Added Subtraction Program, f74935e (tag: v2.0) Added Addition Program, d9dcc77 Second commit..., c173621 Initial commit...`,
   `# Part 3: Undo the commit`,
-  `git revert abe5861 | Creates a new commit that reverses the changes of abe5861. The original commit stays in the history. Git opens the Vim editor with the message Revert "login page info". Press Esc, type :wq and press Enter to save and finish. | [master 6e23351] Revert "login page info", 2 files changed, 1 deletion(-), delete mode 100644 Marks.java, delete mode 100644 login.py`,
-  `git revert --no-edit abe5861 | Alternative to the line above. It skips the editor and uses the default message. Use only one of the two. | The same [master ...] Revert "login page info" line, with no editor`,
-  `git revert abc123 | The command for the question. It reverts the commit with ID abc123 (an example ID; in this lab the commit was abe5861). | A new commit with the message Revert followed by the original message of abc123`,
+  `git revert abe5861 | Creates a new commit that reverses the changes of abe5861. The original commit stays in the history. Git opens the Vim editor with the message Revert "login page info". Press Esc, type :wq and press Enter to save and finish. To skip the editor, use git revert --no-edit abe5861 instead (use only one of the two). For the question's ID the command is git revert abc123. Your ID will be different, so copy yours from git log --oneline. | [master 6e23351] Revert "login page info", 2 files changed, 1 deletion(-), delete mode 100644 Marks.java, delete mode 100644 login.py`,
   `# Part 4: Verify`,
   `git log --oneline | The original commit is still there, with a new revert commit on top. | 6e23351 (HEAD -> master) Revert "login page info", abe5861 login page info, 49950cb (tag: v1.0, feature-branch) Added Subtraction Program, f74935e (tag: v2.0) Added Addition Program, ...`,
-  `git ls-files | Lists the files Git is tracking. login.py and Marks.java are gone. | Addition.py Calculator.py README.md Student.java Subtraction.py`
+  `git ls-files | Lists the files Git is tracking. login.py and Marks.java are gone. | Addition.py Calculator.py README.md Student.java Subtraction.py`,
+  `# Optional and alternative commands (run only if needed)`,
+  `git revert --no-edit abc123 | Reverts commit abc123 without opening the editor. Use your own ID. | A revert commit is created with no editor`,
+  `git revert abc123 | The command for the question. Use your own ID. | Git opens the editor, then creates a revert commit`
  ]}
 ];
 
@@ -591,18 +664,20 @@ app.insertBefore(b,app.firstChild);paint();
 </script>
 <script>
 (function(){
- var HASH="cc25434de64bfb093e2bcac6f6bf4def83412d055bf83fbde5a93e73093594c4", SALT="gitlab-lock:", code="";
+ var LOCK_HASH="cc25434de64bfb093e2bcac6f6bf4def83412d055bf83fbde5a93e73093594c4";
+ var HASH=LOCK_HASH, SALT="gitlab-lock:", code="";
  var root=document.documentElement, box=document.getElementById("lockbox"),
      dots=document.querySelectorAll("#lockdots i"), msg=document.getElementById("lockmsg"),
      pad=document.getElementById("lockpad");
  if(!root.classList.contains("locked"))return;
+ function cur(){try{var v=localStorage.getItem("gitlab_pin_hash");if(/^[0-9a-f]{64}$/.test(v))return v}catch(e){}return LOCK_HASH}
  function draw(){for(var i=0;i<4;i++)dots[i].className=i<code.length?"on":""}
  function hex(buf){return Array.prototype.map.call(new Uint8Array(buf),function(b){return("0"+b.toString(16)).slice(-2)}).join("")}
  function bad(t){msg.textContent=t;box.classList.remove("shake");void box.offsetWidth;box.classList.add("shake");code="";draw()}
  function check(){
   if(!(window.crypto&&crypto.subtle)){bad("Open the site over https");return}
   crypto.subtle.digest("SHA-256",new TextEncoder().encode(SALT+code)).then(function(b){
-   if(hex(b)===HASH){try{sessionStorage.setItem("gitlab_ok","1")}catch(e){}root.classList.remove("locked")}
+   if(hex(b)===cur()){try{sessionStorage.setItem("gitlab_ok","1")}catch(e){}root.classList.remove("locked")}
    else bad("Wrong code, try again");
   });
  }
@@ -614,9 +689,55 @@ app.insertBefore(b,app.firstChild);paint();
   pad.appendChild(b);
  });
  document.addEventListener("keydown",function(e){
-  if(!root.classList.contains("locked"))return;
+  if(!root.classList.contains("locked")||root.classList.contains("admin"))return;
   if(/^[0-9]$/.test(e.key))press(e.key);else if(e.key==="Backspace")back();
  });
+})();
+</script>
+<script>
+(function(){
+ var ADMIN="8a13e9b89433de5fffd8cb599070e466217a86c42e5eac568b2e9c1ef2f62b1e", root=document.documentElement;
+ function $(id){return document.getElementById(id)}
+ function hex(b){return Array.prototype.map.call(new Uint8Array(b),function(x){return("0"+x.toString(16)).slice(-2)}).join("")}
+ function sha(t){
+  if(!(window.crypto&&crypto.subtle))return Promise.reject(new Error("Open this page over https"));
+  return crypto.subtle.digest("SHA-256",new TextEncoder().encode(t)).then(hex);
+ }
+ function route(){
+  var on=location.hash==="#change-pin";
+  root.classList.toggle("admin",on);
+  if(!on){$("pa_gate").classList.remove("hide");$("pa_set").classList.add("hide");$("pa_out").classList.add("hide");$("pa_pw").value="";$("pa_p1").value="";$("pa_p2").value=""}
+  else window.scrollTo(0,0);
+ }
+ window.addEventListener("hashchange",route);
+ function login(){
+  var m=$("pa_gmsg");m.className="msg";m.textContent="";
+  sha("gitlab-admin:"+$("pa_pw").value).then(function(h){
+   if(h===ADMIN){$("pa_gate").classList.add("hide");$("pa_set").classList.remove("hide");$("pa_p1").focus()}
+   else{m.textContent="Wrong password";$("pa_pw").value=""}
+  }).catch(function(e){m.textContent=e.message});
+ }
+ $("pa_go").onclick=login;
+ $("pa_pw").addEventListener("keydown",function(e){if(e.key==="Enter")login()});
+ var line="";
+ $("pa_mk").onclick=function(){
+  var a=$("pa_p1").value,b=$("pa_p2").value,m=$("pa_pmsg");m.className="msg";
+  if(!/^[0-9]{4}$/.test(a)){m.textContent="PIN must be exactly 4 digits";return}
+  if(a!==b){m.textContent="The two PINs do not match";return}
+  sha("gitlab-lock:"+a).then(function(h){
+   line='var LOCK_HASH="'+h+'";';
+   var saved=true;try{localStorage.setItem("gitlab_pin_hash",h)}catch(e){saved=false}
+   $("pa_code").textContent=line;$("pa_out").classList.remove("hide");
+   m.className="msg ok";m.textContent=saved?"Done. The new PIN works on this device now.":"Could not save on this device. Use the GitHub steps below.";
+  }).catch(function(e){m.textContent=e.message});
+ };
+ $("pa_reset").onclick=function(){
+  try{localStorage.removeItem("gitlab_pin_hash")}catch(e){}
+  $("pa_pmsg").className="msg ok";$("pa_pmsg").textContent="This device now uses the PIN saved in the website.";
+ };
+ $("pa_cp").onclick=function(){
+  if(navigator.clipboard)navigator.clipboard.writeText(line).then(function(){$("pa_cp").textContent="Copied"},function(){});
+ };
 })();
 </script>
 </body>
