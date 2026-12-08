@@ -68,87 +68,8 @@ body.quick .exp,body.quick .out{display:none}
 .res{margin:14px 0 4px;font-size:.92rem}.res b{color:var(--accent)}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
-<style>
-#lock{display:none;position:fixed;inset:0;z-index:9999;background:var(--bg);color:var(--ink);align-items:center;justify-content:center;padding:20px;box-sizing:border-box}
-html.locked #lock{display:flex}
-html.locked body>*:not(#lock):not(#padmin){display:none!important}
-html.admin body>*:not(#padmin){display:none!important}
-#padmin{display:none;background:var(--bg);color:var(--ink);min-height:100vh;padding:20px 16px 40px;box-sizing:border-box}
-html.admin #padmin{display:block}
-#padmin .wrap{max-width:460px;margin:0 auto}
-#padmin h2{font:700 1.4rem/1.2 Georgia,"Times New Roman",serif;margin:0 0 6px}
-#padmin .sub{margin:0 0 18px;color:var(--muted);font-size:.92rem}
-#padmin .card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px;margin-bottom:14px}
-#padmin label{display:block;font-weight:600;font-size:.9rem;margin:10px 0 4px}
-#padmin input{width:100%;font:inherit;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);box-sizing:border-box}
-#padmin button{font:600 .95rem system-ui,sans-serif;padding:10px 16px;border-radius:8px;border:1px solid var(--accent);background:var(--accent);color:var(--accent-ink);cursor:pointer;margin-top:12px}
-#padmin .msg{min-height:20px;margin-top:8px;font-size:.88rem;color:#d93f3f}
-#padmin .msg.ok{color:var(--accent)}
-#padmin pre{background:var(--out);border:1px solid var(--line);border-radius:8px;padding:10px;font-size:.8rem;word-break:break-all;white-space:pre-wrap;margin:8px 0 0}
-#padmin ol{padding-left:20px;margin:8px 0 0;font-size:.9rem}#padmin li{margin:4px 0}
-#padmin .hide{display:none}#padmin a{color:var(--accent)}
-#lock .box{width:100%;max-width:300px;text-align:center}
-#lock h1{font-size:1.25rem;margin:0 0 4px}#lock p{margin:0 0 16px;color:var(--muted);font-size:.9rem}
-#lock .dots{display:flex;justify-content:center;gap:12px;margin-bottom:8px}
-#lock .dots i{width:14px;height:14px;border-radius:50%;border:2px solid var(--accent);display:block}
-#lock .dots i.on{background:var(--accent)}
-#lock .msg{min-height:20px;color:#b3261e;font-size:.85rem;margin-bottom:8px}
-#lock .pad{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
-#lock .pad button{font:inherit;font-size:1.3rem;padding:14px 0;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer}
-#lock .pad button:active{background:var(--flash)}
-.lkfoot{text-align:center;font-size:.85rem;margin:24px 0 32px}.lkfoot a{color:var(--accent)}
-#lock .lkchg{display:inline-block;margin-top:18px;font-size:.85rem;color:var(--accent)}
-#lock .box.shake{animation:lk .3s}
-@keyframes lk{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
-</style>
-<script>
-if(location.hash==="#change-pin")document.documentElement.classList.add("admin");
-try{if(sessionStorage.getItem("gitlab_ok")!=="1")document.documentElement.classList.add("locked")}catch(e){document.documentElement.classList.add("locked")}
-</script>
 </head>
 <body>
-<div id="lock" role="dialog" aria-label="Enter code">
- <div class="box" id="lockbox">
-  <h1>Git Lab Commands</h1>
-  <p>Enter the 4-digit code to open</p>
-  <div class="dots" id="lockdots"><i></i><i></i><i></i><i></i></div>
-  <div class="msg" id="lockmsg"></div>
-  <div class="pad" id="lockpad"></div>
-  <a class="lkchg" href="#change-pin">Change PIN</a>
- </div>
-</div>
-<div id="padmin">
- <div class="wrap">
-  <h2>Change the lock PIN</h2>
-  <p class="sub">Only the owner should use this page. <a href="#">Back to site</a></p>
-  <div class="card" id="pa_gate">
-   <label for="pa_pw">Password</label>
-   <input id="pa_pw" type="password" autocomplete="off">
-   <button id="pa_go" type="button">Continue</button>
-   <div class="msg" id="pa_gmsg"></div>
-  </div>
-  <div class="card hide" id="pa_set">
-   <label for="pa_p1">New 4-digit PIN</label>
-   <input id="pa_p1" type="password" inputmode="numeric" maxlength="4" autocomplete="off">
-   <label for="pa_p2">Confirm new PIN</label>
-   <input id="pa_p2" type="password" inputmode="numeric" maxlength="4" autocomplete="off">
-   <button id="pa_mk" type="button">Create new PIN line</button>
-   <div class="msg" id="pa_pmsg"></div>
-  </div>
-  <div class="card hide" id="pa_out">
-   <strong>PIN changed on this device</strong>
-   <p class="sub" style="margin:6px 0 0">To make it work on every device, update the website on GitHub:</p>
-   <pre id="pa_code"></pre>
-   <button id="pa_cp" type="button">Copy</button>
-   <ol>
-    <li>Open your GitHub repository and click <b>index.html</b>, then the pencil icon.</li>
-    <li>Press Ctrl+F and search for <b>var LOCK_HASH</b>. Replace that whole line with the line above.</li>
-    <li>Click <b>Commit changes</b>. After a minute or two the new PIN works on every device.</li>
-   </ol>
-   <button id="pa_reset" type="button" style="background:transparent;color:var(--ink);border-color:var(--line)">Reset this device to the website PIN</button>
-  </div>
- </div>
-</div>
 <header>
   <h1>Git Lab Commands</h1>
   <div class="seg" role="group" aria-label="View mode">
@@ -160,7 +81,6 @@ try{if(sessionStorage.getItem("gitlab_ok")!=="1")document.documentElement.classL
 </header>
 <nav><div id="tabs"></div></nav>
 <main id="app"></main>
-<p class="lkfoot"><a href="#change-pin">Change PIN</a> &middot; <a href="#" onclick="try{sessionStorage.removeItem('gitlab_ok')}catch(e){}location.hash='';location.reload();return false">Lock now</a></p>
 <div id="toast" role="status" aria-live="polite"></div>
 
 <script>
@@ -660,84 +580,6 @@ F.forEach(function(f){var w=el("div"),l=el("label","",f[1]),i=el("input");i.type
 b.appendChild(g);
 b.appendChild(el("p","","Type once and every command and code block below updates, including what Copy gives you. If python is not found on Windows, use py. The code command needs VS Code added to PATH."));
 app.insertBefore(b,app.firstChild);paint();
-})();
-</script>
-<script>
-(function(){
- var LOCK_HASH="cc25434de64bfb093e2bcac6f6bf4def83412d055bf83fbde5a93e73093594c4";
- var HASH=LOCK_HASH, SALT="gitlab-lock:", code="";
- var root=document.documentElement, box=document.getElementById("lockbox"),
-     dots=document.querySelectorAll("#lockdots i"), msg=document.getElementById("lockmsg"),
-     pad=document.getElementById("lockpad");
- if(!root.classList.contains("locked"))return;
- function cur(){try{var v=localStorage.getItem("gitlab_pin_hash");if(/^[0-9a-f]{64}$/.test(v))return v}catch(e){}return LOCK_HASH}
- function draw(){for(var i=0;i<4;i++)dots[i].className=i<code.length?"on":""}
- function hex(buf){return Array.prototype.map.call(new Uint8Array(buf),function(b){return("0"+b.toString(16)).slice(-2)}).join("")}
- function bad(t){msg.textContent=t;box.classList.remove("shake");void box.offsetWidth;box.classList.add("shake");code="";draw()}
- function check(){
-  if(!(window.crypto&&crypto.subtle)){bad("Open the site over https");return}
-  crypto.subtle.digest("SHA-256",new TextEncoder().encode(SALT+code)).then(function(b){
-   if(hex(b)===cur()){try{sessionStorage.setItem("gitlab_ok","1")}catch(e){}root.classList.remove("locked")}
-   else bad("Wrong code, try again");
-  });
- }
- function press(d){if(code.length>=4)return;msg.textContent="";code+=d;draw();if(code.length===4)check()}
- function back(){code=code.slice(0,-1);draw()}
- ["1","2","3","4","5","6","7","8","9","C","0","\u232b"].forEach(function(k){
-  var b=document.createElement("button");b.type="button";b.textContent=k;
-  b.onclick=function(){k==="C"?(code="",draw()):k==="\u232b"?back():press(k)};
-  pad.appendChild(b);
- });
- document.addEventListener("keydown",function(e){
-  if(!root.classList.contains("locked")||root.classList.contains("admin"))return;
-  if(/^[0-9]$/.test(e.key))press(e.key);else if(e.key==="Backspace")back();
- });
-})();
-</script>
-<script>
-(function(){
- var ADMIN="8a13e9b89433de5fffd8cb599070e466217a86c42e5eac568b2e9c1ef2f62b1e", root=document.documentElement;
- function $(id){return document.getElementById(id)}
- function hex(b){return Array.prototype.map.call(new Uint8Array(b),function(x){return("0"+x.toString(16)).slice(-2)}).join("")}
- function sha(t){
-  if(!(window.crypto&&crypto.subtle))return Promise.reject(new Error("Open this page over https"));
-  return crypto.subtle.digest("SHA-256",new TextEncoder().encode(t)).then(hex);
- }
- function route(){
-  var on=location.hash==="#change-pin";
-  root.classList.toggle("admin",on);
-  if(!on){$("pa_gate").classList.remove("hide");$("pa_set").classList.add("hide");$("pa_out").classList.add("hide");$("pa_pw").value="";$("pa_p1").value="";$("pa_p2").value=""}
-  else window.scrollTo(0,0);
- }
- window.addEventListener("hashchange",route);
- function login(){
-  var m=$("pa_gmsg");m.className="msg";m.textContent="";
-  sha("gitlab-admin:"+$("pa_pw").value).then(function(h){
-   if(h===ADMIN){$("pa_gate").classList.add("hide");$("pa_set").classList.remove("hide");$("pa_p1").focus()}
-   else{m.textContent="Wrong password";$("pa_pw").value=""}
-  }).catch(function(e){m.textContent=e.message});
- }
- $("pa_go").onclick=login;
- $("pa_pw").addEventListener("keydown",function(e){if(e.key==="Enter")login()});
- var line="";
- $("pa_mk").onclick=function(){
-  var a=$("pa_p1").value,b=$("pa_p2").value,m=$("pa_pmsg");m.className="msg";
-  if(!/^[0-9]{4}$/.test(a)){m.textContent="PIN must be exactly 4 digits";return}
-  if(a!==b){m.textContent="The two PINs do not match";return}
-  sha("gitlab-lock:"+a).then(function(h){
-   line='var LOCK_HASH="'+h+'";';
-   var saved=true;try{localStorage.setItem("gitlab_pin_hash",h)}catch(e){saved=false}
-   $("pa_code").textContent=line;$("pa_out").classList.remove("hide");
-   m.className="msg ok";m.textContent=saved?"Done. The new PIN works on this device now.":"Could not save on this device. Use the GitHub steps below.";
-  }).catch(function(e){m.textContent=e.message});
- };
- $("pa_reset").onclick=function(){
-  try{localStorage.removeItem("gitlab_pin_hash")}catch(e){}
-  $("pa_pmsg").className="msg ok";$("pa_pmsg").textContent="This device now uses the PIN saved in the website.";
- };
- $("pa_cp").onclick=function(){
-  if(navigator.clipboard)navigator.clipboard.writeText(line).then(function(){$("pa_cp").textContent="Copied"},function(){});
- };
 })();
 </script>
 </body>
