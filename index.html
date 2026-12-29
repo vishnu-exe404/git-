@@ -582,5 +582,152 @@ b.appendChild(el("p","","Type once and every command and code block below update
 app.insertBefore(b,app.firstChild);paint();
 })();
 </script>
+<style>.doc{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:4px 16px;margin:12px 0;overflow-wrap:anywhere}.doc li{margin:6px 0}</style>
+<template id="t-exam"><p>Date: 30/31 December 2026 (Tuesday)</p><p>Time: 9:00 AM</p><p>Venue: CSD Lab</p><p><strong>Exam Overview &amp; Marking Scheme</strong></p><p>The Semester End Examination (SEE) is conducted for <strong>100 marks</strong> over <strong>3 hours</strong> (scaled down to 50 marks alongside your 50 CIE marks):</p><ul>
+<li><p><strong>Procedure Write-up (15 Marks+20 Execution ):</strong> You pick one experiment from the lot. You must write the aim, prerequisites, step-by-step algorithm/commands, and a detailed explanation of what each command does.</p></li>
+<li><p><strong>Execution / Implementation / Mini Project (50 Marks):</strong> Live demonstration of the assigned Git experiment in the terminal/command prompt, plus presenting your Mini Project.</p></li>
+<li><p><strong>Viva-Voce (15 Marks):</strong> Oral questions on Git concepts, flags, workflows, and your mini project</p></li>
+</ul><p><strong>1. How to Score Full 15 Marks in the Write-Up</strong></p><p>Do not just list raw commands. Examiners look for structured technical clarity. For whichever experiment you pick, structure your answer sheet like this:</p><ol type="1">
+<li><p><strong>Aim / Problem Statement:</strong> Restate the assigned task clearly.</p></li>
+<li><p><strong>Prerequisites:</strong> Explicitly list what must be in place before running the commands (e.g., <em>Git installed and configured with user.name and user.email, an existing repository or empty directory, a remote URL, at least two branches with commits, a known commit ID/hash</em>, etc.).</p></li>
+<li><p><strong>Algorithm / Workflow Steps:</strong> Numbered logical steps explaining the flow (e.g., <em>Initialize</em> <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mo>→</mo><annotation encoding="application/x-tex">\rightarrow</annotation></semantics></math> <em>Create file</em> <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mo>→</mo><annotation encoding="application/x-tex">\rightarrow</annotation></semantics></math> <em>Stage</em> <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mo>→</mo><annotation encoding="application/x-tex">\rightarrow</annotation></semantics></math> <em>Commit</em>).</p></li>
+<li><p><strong>Commands &amp; Detailed Explanation:</strong> Write every command clearly, followed by what each command, flag, and argument actually does internally (e.g., working directory vs. staging area vs. local repository vs. remote repository).</p></li>
+<li><p><strong>Expected Output:</strong> Briefly sketch or describe what the terminal outputs upon successful execution.</p></li>
+</ol><p><strong>2. Prerequisites &amp; Detailed Command Explanations</strong></p><p>Before starting any experiment, ensure your global Git identity is set:</p><ul>
+<li><p>git config --global user.name "Your Name" — Sets the author name attached to your commits.</p></li>
+<li><p>git config --global user.email "you@example.com" — Sets the author email attached to your commits.</p></li>
+</ul><p><strong>Brief recap of all the experiment is as stated below. Customizes or modify or apply it as per your questions given the exam.</strong></p><p><strong>3. Mini Project Presentation Guide (Experiments 13 &amp; 14)</strong></p><p>Since your Mini Project accounts for a major part of your evaluation, keep it clean, practical, and easy to demonstrate in 3–5 minutes:</p><ul>
+<li><p><strong>Show the Repository Structure:</strong> Open your project folder locally and on GitHub/GitLab to show a clear README.md, proper .gitignore file, and organized source code.</p></li>
+<li><p><strong>Demonstrate Commit History:</strong> Run git log --oneline --graph --all to visually show meaningful commit messages, feature branches, and merges—not just one single commit.</p></li>
+<li><p><strong>Demonstrate Tags/Releases:</strong> Show at least one version tag (e.g., v1.0) or release created for your project.</p></li>
+<li><p><strong>Be Ready for Live Modifications:</strong> Examiners often ask you to make a small live change, create a branch, commit, push, or resolve a simple merge conflict on the spot to verify that you built and understand the project yourself.</p></li>
+</ul><p><strong>4. Overall Exam Day Strategy &amp; Viva Tips</strong></p><ul>
+<li><p><strong>Use a Practice Folder:</strong> Before calling the examiner, create a dedicated folder on the desktop so you don't accidentally run git init inside an existing system folder.</p></li>
+<li><p><strong>Know the Common Viva Differences:</strong> Expect examiners to ask quick conceptual contrasts:</p>
+<ul>
+<li><p>git fetch vs. git pull (pull = fetch + merge).</p></li>
+<li><p>git merge vs. git rebase (preserves branch history vs. creates linear history).</p></li>
+<li><p>git revert vs. git reset (revert adds a new undo commit safely; reset rewrites history by moving HEAD).</p></li>
+<li><p>Lightweight tag vs. Annotated tag (simple pointer vs. full object with author, date, and message).</p></li>
+<li><p>git stash apply vs. git stash pop (keeps stash in stack vs. removes it after applying).</p></li>
+</ul></li>
+</ul><p><strong>NOTE: Every student must compulsorily bring the Hall Ticket, and every team must bring the Git Mini Project Report.</strong></p><p><strong>Git Mini Project Report.(15 marks)</strong></p><p>A. Write-up (answer script)</p><p>1. Project Title</p><p>2. Problem Identification and Various commands of Git</p><p>3. Problem Statement and Objectives</p><p>4. System Architecture / Design</p><p>5. Methodology and Module Description</p><p>6. Implementation, Testing and Results</p><p>7. Conclusion and Future Scope</p><p>B. PPT Presentation (10-12 slides)</p><p>1. Title, team members with USN, guide name</p><p>2. Introduction and societal problem</p><p>3. Problem statement and objectives</p><p>4. Existing solutions and their limitations</p><p>5. System architecture / design</p><p>6. Methodology, modules and technologies used</p><p>7. Implementation and results (screenshots)</p><p>8. Testing and user feedback</p><p>9. Benefit to society and sustainability</p><p>10. Conclusion and future scope</p><p>11. Individual contribution of each member</p><p>C. Project Demo / Execution</p><p>1. Show the working project live, from start to finish</p><p>2. Demonstrate every module with sample data</p><p>3. Show the input, process and output clearly</p><p>4. Be ready to explain the source code and database</p><p>Bring tomorrow:</p><p>1. Hall Ticket (compulsory for every student)</p><p>2. College ID card</p><p>3. Git Project Report (compulsory)</p><p>4. PPT</p><p>5. Laptop with charger and working project</p><p>Be present at the CSD Lab before 9:00 AM with your full team.</p><p>All the best!</p></template>
+<template id="t-e1"><ul>
+<li><p><strong>Prerequisites:</strong> A terminal/Git Bash opened in a new or target empty folder.</p></li>
+<li><p><strong>Commands &amp; Explanation:</strong></p>
+<ul>
+<li><p>git init — Initializes a new local Git repository by creating a hidden .git directory that stores all version history, objects, and configuration.</p></li>
+<li><p>touch file.txt <em>(or echo "Hello" &gt; file.txt)</em> — Creates a new file in the <strong>Working Directory</strong> (untracked state).</p></li>
+<li><p>git add file.txt <em>(or git add .)</em> — Moves the file from the working directory to the <strong>Staging Area (Index)</strong>, preparing it for the next snapshot.</p></li>
+<li><p>git commit -m "Initial commit" — Permanently records the staged snapshot into the <strong>Local Repository</strong> history with a descriptive message (-m passes the message inline).</p></li>
+<li><p>git status — Displays the current state of the working directory and staging area (untracked, modified, or staged files).</p></li>
+</ul></li>
+</ul></template>
+<template id="t-e2"><ul>
+<li><p><strong>Prerequisites:</strong> An initialized Git repository with at least one commit on the default branch (master or main).</p></li>
+<li><p><strong>Commands &amp; Explanation:</strong></p>
+<ul>
+<li><p>git branch feature-branch — Creates a new branch pointer named feature-branch pointing to the current commit without switching to it.</p></li>
+<li><p>git switch feature-branch <em>(or git checkout feature-branch)</em> — Updates HEAD and your working directory to point to feature-branch. <em>(Shortcut to create and switch at once: git checkout -b feature-branch)</em></p></li>
+<li><p><em>(Make a change, stage with git add ., and commit with git commit -m "Added feature")</em></p></li>
+<li><p>git switch master <em>(or git checkout master)</em> — Switches back to the master branch so it becomes the receiving branch for the merge.</p></li>
+<li><p>git merge feature-branch — Integrates the commit history of feature-branch into master. If master has no new commits, Git performs a <em>fast-forward merge</em>; otherwise, it creates a <em>merge commit</em>.</p></li>
+</ul></li>
+</ul></template>
+<template id="t-e3"><ul>
+<li><p><strong>Prerequisites:</strong> A Git repository with at least two branches and uncommitted modifications in tracked files on the current branch.</p></li>
+<li><p><strong>Commands &amp; Explanation:</strong></p>
+<ul>
+<li><p>git stash <em>(or git stash push -m "work in progress")</em> — Temporarily saves your uncommitted modifications (and staged changes) onto a stack and reverts the working directory to a clean state matching the last commit.</p></li>
+<li><p>git switch other-branch — Safely switches to another branch without losing your unsaved work or triggering conflict errors.</p></li>
+<li><p>git switch - — Switches back to the previous branch.</p></li>
+<li><p>git stash apply — Re-applies the most recent stashed changes to the working directory while <em>keeping</em> the stash entry in the stack. <em>(Note: git stash pop applies it AND deletes it from the stack).</em></p></li>
+</ul></li>
+</ul></template>
+<template id="t-e4"><ul>
+<li><p><strong>Prerequisites:</strong> Internet connection, Git installed, and the URL of a remote repository (e.g., from GitHub/GitLab).</p></li>
+<li><p><strong>Commands &amp; Explanation:</strong></p>
+<ul>
+<li><p>git clone &lt;repository-url&gt; — Copies the entire remote repository (all files, commit history, and branches) into a new local folder and automatically configures a remote link named origin.</p></li>
+</ul></li>
+</ul></template>
+<template id="t-e5"><ul>
+<li><p><strong>Prerequisites:</strong> A local clone linked to a remote (origin) where new commits exist on the remote branch and you have local commits on your current branch.</p></li>
+<li><p><strong>Commands &amp; Explanation:</strong></p>
+<ul>
+<li><p>git fetch origin — Downloads the latest commits, branches, and refs from the remote origin into your local repository <strong>without</strong> modifying your working directory or merging them automatically.</p></li>
+<li><p>git rebase origin/master — Re-applies your local branch's commits on top of the updated origin/master commits, creating a clean, linear commit history.</p></li>
+</ul></li>
+</ul></template>
+<template id="t-e6"><ul>
+<li><p><strong>Prerequisites:</strong> A repository with master and feature-branch where feature-branch has commits to merge.</p></li>
+<li><p><strong>Commands &amp; Explanation:</strong></p>
+<ul>
+<li><p>git switch master — Ensures you are on the target branch.</p></li>
+<li><p>git merge --no-ff -m "Custom merge message" feature-branch — Merges feature-branch into master with your custom commit message (-m). Using --no-ff forces Git to create a dedicated merge commit even if a fast-forward merge was possible, ensuring your custom message is actually recorded.</p></li>
+</ul></li>
+</ul></template>
+<template id="t-e7"><ul>
+<li><p><strong>Prerequisites:</strong> A local Git repository with at least one commit.</p></li>
+<li><p><strong>Commands &amp; Explanation:</strong></p>
+<ul>
+<li><p>git tag v1.0 — Creates a <strong>lightweight tag</strong> named v1.0 pointing directly to the current HEAD commit. Unlike an annotated tag (-a), a lightweight tag is just a simple pointer with no extra metadata (no tagger name, date, or message).</p></li>
+</ul></li>
+</ul></template>
+<template id="t-e8"><ul>
+<li><p><strong>Prerequisites:</strong> A repository with source-branch containing multiple commits whose commit IDs you know (via git log --oneline source-branch), and you are currently on the destination branch.</p></li>
+<li><p><strong>Commands &amp; Explanation:</strong></p>
+<ul>
+<li><p>git cherry-pick &lt;start-commit-id&gt;^..&lt;end-commit-id&gt; — Copies and applies the entire range of commits <em>inclusively</em> from &lt;start-commit-id&gt; to &lt;end-commit-id&gt; onto your current branch. The ^ symbol ensures the starting commit itself is included; without ^, Git excludes &lt;start-commit-id&gt;.</p></li>
+</ul></li>
+</ul></template>
+<template id="t-e9"><ul>
+<li><p><strong>Prerequisites:</strong> A repository with commit history and a valid commit ID/hash.</p></li>
+<li><p><strong>Commands &amp; Explanation:</strong></p>
+<ul>
+<li><p>git show &lt;commit-id&gt; — Displays the full metadata (author, date, commit message) and the exact line-by-line code diff introduced by that specific commit.</p></li>
+</ul></li>
+</ul></template>
+<template id="t-e10"><ul>
+<li><p><strong>Prerequisites:</strong> A repository containing commit history with multiple authors and dates.</p></li>
+<li><p><strong>Commands &amp; Explanation:</strong></p>
+<ul>
+<li><p>git log --author="JohnDoe" --after="2023-01-01" --before="2023-12-31" <em>(you can also use --since and --until)</em> — Filters the repository history to show only commits made by JohnDoe within the specified calendar year.</p></li>
+</ul></li>
+</ul></template>
+<template id="t-e11"><ul>
+<li><p><strong>Prerequisites:</strong> A repository with at least five commits in its history.</p></li>
+<li><p><strong>Commands &amp; Explanation:</strong></p>
+<ul>
+<li><p>git log -n 5 <em>(or git log -5 --oneline)</em> — Limits the commit history output to the 5 most recent commits. Adding --oneline shows a compact one-line summary per commit (short hash + commit message).</p></li>
+</ul></li>
+</ul></template>
+<template id="t-e12"><ul>
+<li><p><strong>Prerequisites:</strong> A repository containing commit ID abc123.</p></li>
+<li><p><strong>Commands &amp; Explanation:</strong></p>
+<ul>
+<li><p>git revert abc123 — Creates a <strong>new</strong> commit that applies the exact inverse of the changes introduced in abc123. This is the safe way to undo commits on shared branches because it does not rewrite or delete existing commit history.</p></li>
+</ul></li>
+</ul></template>
+<script>
+(function(){
+function box(id){var d=document.createElement("div");d.className="doc";d.appendChild(document.getElementById(id).content.cloneNode(true));return d}
+var app=document.getElementById("app"),x=document.createElement("section");x.id="exam";
+var h=document.createElement("h2");h.textContent="Exam Overview";x.appendChild(h);x.appendChild(box("t-exam"));
+app.insertBefore(x,app.firstChild);
+var D=[[["Create an empty folder", "Initialize the repository", "Create a file", "Stage it", "Commit it", "Check the status"], ["Initialized empty Git repository in .../.git/", "[master (root-commit) a1b2c3d] Initial commit", "On branch master, nothing to commit, working tree clean"]], [["Create feature-branch", "Switch to it", "Change a file, stage and commit", "Switch to master", "Merge feature-branch"], ["Switched to branch 'feature-branch'", "Switched to branch 'master'", "Updating a1b2c3d..e4f5g6h, Fast-forward"]], [["Modify a tracked file", "Stash the changes", "Switch to the other branch", "Switch back", "Apply the stash"], ["Saved working directory and index state On master: work in progress", "Switched to branch 'other-branch'", "Changes not staged for commit: modified: file.txt"]], [["Copy the remote repository URL", "Open the target folder", "Clone the repository", "Enter the folder and verify"], ["Cloning into 'repo-name'...", "remote: Enumerating objects ... done.", "Receiving objects: 100%, done."]], [["Fetch from origin", "Rebase the local branch on origin/master", "Resolve any conflicts", "Verify the history"], ["From <repository-url>  master -> origin/master", "Successfully rebased and updated refs/heads/master."]], [["Switch to master", "Merge feature-branch with --no-ff and a message", "Verify the history"], ["Switched to branch 'master'", "Merge made by the 'ort' strategy."]], [["Check the commit history", "Create the tag on HEAD", "List the tags"], ["git tag v1.0 prints nothing", "git tag then lists: v1.0"]], [["Find the commit IDs with git log --oneline source-branch", "Switch to the destination branch", "Cherry-pick the range", "Verify the history"], ["[master 9f8e7d6] <commit message> (one block for each commit copied)"]], [["Find the commit ID with git log --oneline", "Run git show with that ID", "Read the details and changes"], ["commit <full hash>", "Author: Your Name <you@example.com>", "Date: <date and time>", "<commit message>, followed by the diff"]], [["Open the repository", "Run git log with the author and date filters", "Review the matching commits"], ["commit <hash>, Author: JohnDoe, Date and message for each match", "No output if no commit matches"]], [["Open the repository", "Run git log with a limit of five", "Read the list"], ["Five lines, newest first, each as: <short hash> <commit message>"]], [["Find the commit ID", "Revert that commit", "Save the commit message in the editor", "Verify with git log"], ["[master 7c6b5a4] Revert \"<original message>\"", "1 file changed (numbers depend on the commit)"]]];
+for(var n=1;n<=12;n++){var s=document.getElementById("e"+n),w=D[n-1],b=document.createElement("div");b.className="doc";
+var li=document.getElementById("t-e"+n).content.querySelector("ul").children;
+function add(tag,text){var e=document.createElement(tag);if(text)e.textContent=text;b.appendChild(e);return e}
+function list(tag,arr){var l=add(tag);arr.forEach(function(t){var i=document.createElement("li");i.textContent=t;l.appendChild(i)})}
+add("h3","1. Aim / Problem Statement");add("p",s.querySelector(".qq").textContent.replace(/^Question:\s*/,""));
+add("h3","2. Prerequisites");list("ul",["Git installed and configured with user.name and user.email.",li[0].textContent.replace(/^\s*Prerequisites:\s*/,"")]);
+add("h3","3. Algorithm / Workflow Steps");list("ol",w[0]);
+add("h3","4. Commands & Detailed Explanation");b.appendChild(li[1].querySelector("ul").cloneNode(true));
+add("h3","5. Expected Output");add("pre",w[1].join("\n")).style.whiteSpace="pre-wrap";
+s.insertBefore(b,s.querySelector(".list"))}
+var a=document.createElement("a");a.href="#exam";a.textContent="Exam";var tb=document.getElementById("tabs");tb.insertBefore(a,tb.firstChild);
+})();
+</script>
 </body>
 </html>
